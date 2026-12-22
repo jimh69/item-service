@@ -38,9 +38,86 @@ class ItemRepositoryTest {
 
     @BeforeEach
     void setUp() {
+        // Step 1: Insert - save a test item to the in-memory H2 database
         testItem = Item.create("Test Item", 1.0, 1.0, "A1B2C3D4E5F6");
         entityManager.persist(testItem);
         entityManager.flush();
+    }
+
+    @Test
+    void insertItem_ShouldPersistAndRetrieve() {
+        // Step 1: Insert - already done in setUp()
+        // Step 2: Get - retrieve the item by ID
+        Optional<Item> foundItem = itemRepository.findById(testItem.getId());
+        assertTrue(foundItem.isPresent(), "Item should be found after insert");
+        assertEquals("Test Item", foundItem.get().getDescription());
+
+        // Step 3: Update - modify the item's quantity
+        testItem.setQuantity(5);
+        itemRepository.save(testItem);
+        entityManager.flush();
+
+        // Step 4: Verify the update
+        Optional<Item> updatedItem = itemRepository.findById(testItem.getId());
+        assertTrue(updatedItem.isPresent());
+        assertEquals(Integer.valueOf(5), updatedItem.get().getQuantity());
+    }
+
+    @Test
+    void updateItemQuantity_ShouldModifyExistingItem() {
+        // Step 1: Insert - already done in setUp()
+        // Step 2: Get - retrieve the item
+        Item retrievedItem = itemRepository.findById(testItem.getId()).get();
+
+        // Step 3: Update - modify the quantity
+        retrievedItem.setQuantity(10);
+        itemRepository.save(retrievedItem);
+        entityManager.flush();
+
+        // Step 4: Verify the update persisted
+        Item verifiedItem = itemRepository.findById(testItem.getId()).get();
+        assertEquals(Integer.valueOf(10), verifiedItem.getQuantity());
+    }
+
+    @Test
+    void deleteItem_ShouldRemoveFromDatabase() {
+        // Step 1: Insert - already done in setUp()
+        // Step 2: Get - verify item exists
+        assertTrue(itemRepository.existsById(testItem.getId()), "Item should exist before delete");
+
+        // Step 3: Delete - remove the item
+        itemRepository.deleteById(testItem.getId());
+
+        // Step 4: Verify deletion
+        Optional<Item> deletedItem = itemRepository.findById(testItem.getId());
+        assertFalse(deletedItem.isPresent(), "Item should not be found after delete");
+    }
+
+    @Test
+    void fullCrUDCycle_ShouldExecuteInsertGetUpdateDelete() {
+        // Step 1: Insert - already done in setUp() with "Test Item"
+
+        // Step 2: Get - retrieve the item
+        Optional<Item> retrieved = itemRepository.findById(testItem.getId());
+        assertTrue(retrieved.isPresent());
+        assertEquals("Test Item", retrieved.get().getDescription());
+
+        // Step 3: Update - modify the item
+        retrieved.get().setQuantity(7);
+        itemRepository.save(retrieved.get());
+        entityManager.flush();
+
+        // Step 4: Verify update
+        Optional<Item> updated = itemRepository.findById(testItem.getId());
+        assertTrue(updated.isPresent());
+        assertEquals(Integer.valueOf(7), updated.get().getQuantity());
+
+        // Step 5: Delete - remove the item
+        itemRepository.deleteById(testItem.getId());
+
+        // Step 6: Verify deletion
+        Optional<Item> deleted = itemRepository.findById(testItem.getId());
+        assertFalse(deleted.isPresent());
     }
 
     @Test
