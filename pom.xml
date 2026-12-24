@@ -20,7 +20,6 @@
 
     <properties>
         <java.version>21</java.version>
-        <lombok.version>1.18.32</lombok.version>
         <resource.delimiter>@</resource.delimiter>
         <spring-cloud.version>2025.1.1</spring-cloud.version>
     </properties>
