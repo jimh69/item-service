@@ -1,0 +1,123 @@
+# Updated Comprehensive Unit Test Plan
+
+## Test Categories & Coverage
+
+### 1. **Item Model Tests** (src/test/java/com/example/itemservice/model/ItemTest.java)
+- **Validation Tests**: Focus on Jakarta Bean Validation constraints
+  - Description: Not blank, max 255 characters
+  - Weight/Volume: Not null, min 0.001
+  - UPC: Not blank, 12-character alphanumeric pattern
+  - Quantity: Min 0
+  - Cost/Price: Min 0.00
+- **Builder Pattern Tests**: Test Lombok builder functionality
+- **Factory Method Tests**: Test Item.create() method
+- **Timestamp Tests**: Test touch() method updates updatedAt
+
+### 2. **Item Repository Tests** (src/test/java/com/example/itemservice/repository/ItemRepositoryTest.java)
+- **In-Memory Database**: Use only H2 for simple database testing
+- **Common Setup**: Tests can share some common setup to reduce overal complexity
+- **JPA Repository Tests**: Test inherited JpaRepository methods
+- **Custom Query Tests**: Test findByUpc() and existsByUpc()
+- **Limited Edge Cases Only**: Verify minimal concurrency scenarios and no performance testing
+
+### 3. **Item Service Tests** (src/test/java/com/example/itemservice/service/ItemServiceTest.java)
+- **Business Logic Tests**: Focus on validation and error handling
+  - createItem(): Success, duplicate UPC, validation failures
+  - getItemById(): Found, not found
+  - getItemByUpc(): Found, not found
+  - getAllItems(): Empty, populated
+  - updateItem(): Success, not found, UPC conflict, validation failures
+  - deleteItem(): Found, not found
+- **Mocking Strategy**: Use Mockito to mock ItemRepository
+- **Transaction Tests**: Verify @Transactional behavior
+- **Logging Tests**: Verify proper logging at different levels
+
+### 4. **Item Controller Tests** (src/test/java/com/example/itemservice/controller/ItemControllerTest.java)
+- **Versioning**: assume Spring Boot 4.0.3 and Java 21
+- **REST Endpoint Tests**: Focus on validation and error handling
+  - GET /api/v1/items: Success, empty
+  - GET /api/v1/items/{id}: Found, not found
+  - GET /api/v1/items/upc/{upc}: Found, not found
+  - POST /api/v1/items: Success, validation failures
+  - PUT /api/v1/items/{id}: Success, not found, validation failures
+  - DELETE /api/v1/items/{id}: Success, not found
+  - GET /api/v1/items/search: Success, no matches
+- **Mocking Strategy**: Use Mockito to mock ItemService
+- **HTTP Status Tests**: Verify proper status codes (200, 201, 204, 400, 404)
+- **Request/Response Tests**: Test request/response bodies and headers
+
+## Test Configuration
+
+### Dependencies (to be added to pom.xml)
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-test</artifactId>
+    <scope>test</scope>
+</dependency>
+<dependency>
+    <groupId>com.h2database</groupId>
+    <artifactId>h2</artifactId>
+    <scope>test</scope>
+</dependency>
+```
+
+### Test Properties (src/test/resources/application-test.yml)
+```yaml
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+```
+
+## Testing Strategy
+
+### 1. **Unit Testing Approach**
+- **Controller Layer**: Mock service layer, test HTTP behavior
+- **Service Layer**: Mock repository layer, test business logic
+- **Repository Layer**: Use real H2 database, test data access
+- **Model Layer**: Pure unit tests, no dependencies
+
+### 2. **Test Data Management**
+- **Simple Test Data**: Create basic test data without complex factories
+- **Test Fixtures**: Use simple static test data
+- **Database Cleanup**: Use @Transactional for automatic rollback
+
+### 3. **Error Handling Tests**
+- **Validation Errors**: Test all validation constraint violations
+- **Business Rule Violations**: Test duplicate UPC, not found scenarios
+- **Exception Handling**: Test proper exception propagation and handling
+
+### 4. **Coverage Goals**
+- **Line Coverage**: >90% for all classes
+- **Branch Coverage**: >85% for all methods
+- **Mutation Coverage**: >80% for critical business logic
+
+## Implementation Order
+
+1. **Model Tests** (ItemTest.java) - Foundation, no dependencies
+2. **Repository Tests** (ItemRepositoryTest.java) - Requires database
+3. **Service Tests** (ItemServiceTest.java) - Requires mocked repository
+4. **Controller Tests** (ItemControllerTest.java) - Requires mocked service
+
+## Key Focus Areas
+
+### Validation Testing
+- Test all Jakarta Bean Validation constraints
+- Test validation at model, service, and controller layers
+- Test error messages and response formats
+
+### Error Handling Testing
+- Test duplicate UPC scenarios
+- Test not found scenarios
+- Test validation failure scenarios
+- Test proper HTTP status codes
+
+### Business Logic Testing
+- Test business rules (positive weight/volume, unique UPC)
+- Test transaction boundaries
+- Test proper error propagation
