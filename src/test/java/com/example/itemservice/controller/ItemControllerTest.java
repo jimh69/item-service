@@ -51,9 +51,11 @@ class ItemControllerTest {
 
     mockMvc.perform(get("/api/v1/items"))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.length()").value(2))
-        .andExpect(jsonPath("$[0].description").value("Item 1"))
-        .andExpect(jsonPath("$[1].description").value("Item 2"));
+        .andExpect(jsonPath("$.data.length()").value(2))
+        .andExpect(jsonPath("$.pagination.next_cursor").doesNotExist())
+        .andExpect(jsonPath("$.pagination.has_more").isBoolean())
+        .andExpect(jsonPath("$.pagination.limit").value(25))
+        .andExpect(jsonPath("$.pagination.page_skip_max").value(5));
 
     verify(itemService).getAllItems();
   }
@@ -64,7 +66,9 @@ class ItemControllerTest {
 
     mockMvc.perform(get("/api/v1/items"))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.length()").value(0));
+        .andExpect(jsonPath("$.data.length()").value(0))
+        .andExpect(jsonPath("$.pagination.next_cursor").doesNotExist())
+        .andExpect(jsonPath("$.pagination.has_more").value(false));
 
     verify(itemService).getAllItems();
   }

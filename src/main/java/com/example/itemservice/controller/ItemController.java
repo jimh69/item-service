@@ -1,6 +1,7 @@
 package com.example.itemservice.controller;
 
 import com.example.itemservice.model.Item;
+import com.example.itemservice.pagination.*;
 import com.example.itemservice.service.ItemService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -15,7 +16,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.*;
 import java.util.UUID;
 
 /**
@@ -41,16 +44,164 @@ public class ItemController {
     }
     
     /**
-     * Retrieves all items.
+     * Retrieves a paginated list of items with optional sort, limit, cursor and filter.
      *
-     * @return a list of all items
+     * @param pageSkip    Number of pages to skip (0..5)
+     * @param limit       Page size (1..100)
+     * @param sort        Sort specification, e.g. "created_at:desc"
+     * @param cursor      Opaque cursor returned by previous response
+     * @param description Optional case-insensitive description filter
+     * @return paginated response containing data + pagination metadata
      */
     @GetMapping
-    public ResponseEntity<List<Item>> getAllItems() {
-        List<Item> items = itemService.getAllItems();
-        return ResponseEntity.ok(items);
+    public ResponseEntity<?> getAllItems(
+            @RequestParam(required = false, defaultValue = "0") int pageSkip,
+            @RequestParam(required = false, defaultValue = "25") String limit,
+            @RequestParam(required = false, defaultValue = "created_at:desc") String sort,
+            @RequestParam(required = false, defaultValue = "") String cursor,
+            @RequestParam(required = false, defaultValue = "") String description) {
+
+        // Parse and validate sort specification
+        String[] sortParts = sort.split(":");
+        String sortColumn = sortParts[0];
+        String sortDir = sortParts.length > 1 ? sortParts[1].toLowerCase() : "desc";
+        boolean desc = sortDir.equals("desc");
+
+        List<String> allowed = List.of("description", "weight", "volume", "upc",
+                "quantity", "cost", "price", "created_at");
+        if (!allowed.contains(sortColumn)) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Invalid sort column: " + sortColumn));
+        }
+
+        // Validate limit
+        int limitInt;
+        try {
+            limitInt = Integer.parseInt(limit);
+        } catch (NumberFormatException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", "limit must be an integer"));
+        }
+        if (limitInt < 1) {
+            return ResponseEntity.badRequest().body(Map.of("error", "limit must be >= 1"));
+        }
+        if (limitInt > 100) {
+            limitInt = 100;
+        }
+
+        // Validate page_skip
+        if (pageSkip < 0 || pageSkip > 5) {
+            return ResponseEntity.badRequest().body(Map.of("error", "page_skip must be between 0 and 5"));
+        }
+
+        // Decode and validate cursor if present
+        Map<String, Object> cursorObj = null;
+        if (!cursor.isEmpty()) {
+            cursorObj = CursorCodec.decodeToMap(cursor);
+            if (cursorObj == null) {
+                return ResponseEntity.badRequest().body(Map.of("error", "Invalid cursor"));
+            }
+            Object embeddedSort = cursorObj.get("sort");
+            if (embeddedSort == null || !embeddedSort.toString().equals(sort)) {
+                return ResponseEntity.badRequest().body(Map.of("error", "Sort mismatch with cursor"));
+            }
+            Object embeddedFilters = cursorObj.get("filters");
+            String currentFilterHash = FilterHash.compute("description=" + description + "%");
+            if (embeddedFilters == null || !embeddedFilters.toString().equals(currentFilterHash)) {
+                return ResponseEntity.badRequest().body(Map.of("error", "Filter mismatch with cursor"));
+            }
+        }
+
+        // Fetch data and apply filter
+        List<Item> all = new ArrayList<>(itemService.getAllItems());
+        if (!description.isEmpty()) {
+            String needle = description.toLowerCase();
+            all.removeIf(i -> !i.getDescription().toLowerCase().contains(needle));
+        }
+
+        // Sort with id tiebreaker
+        List<Item> sorted = sortItems(all, sortColumn, desc);
+
+        // Apply offset / limit
+        int start = pageSkip * limitInt;
+        int end = Math.min(start + limitInt, sorted.size());
+        List<Item> pageData = sorted.subList(Math.min(start, sorted.size()), end);
+
+        boolean hasMore = end < sorted.size();
+
+        // Build next cursor
+        String nextCursor = null;
+        if (hasMore && !pageData.isEmpty()) {
+            Item last = pageData.get(pageData.size() - 1);
+            Map<String, Object> c = new LinkedHashMap<>();
+            c.put("sc", getSortValue(last, sortColumn));
+            c.put("id", last.getId().toString());
+            c.put("sort", sort);
+            c.put("filters", FilterHash.compute("description=" + description + "%"));
+            nextCursor = CursorCodec.encode(c);
+        }
+
+        // Build response
+        Map<String, Object> pagination = new LinkedHashMap<>();
+        pagination.put("next_cursor", nextCursor);
+        pagination.put("limit", limitInt);
+        pagination.put("max_limit", 100);
+        pagination.put("has_more", hasMore);
+        pagination.put("page_skip_max", 5);
+
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("data", pageData);
+        response.put("pagination", pagination);
+
+        return ResponseEntity.ok(response);
     }
     
+    private List<Item> sortItems(List<Item> items, String column, boolean desc) {
+        Comparator<Item> cmp = (a, b) -> compareValues(getSortComparable(a, column), getSortComparable(b, column));
+        if (desc) {
+            cmp = cmp.reversed();
+        }
+        cmp = cmp.thenComparing(Item::getId);
+        List<Item> sorted = new ArrayList<>(items);
+        sorted.sort(cmp);
+        return sorted;
+    }
+
+    private int compareValues(Comparable a, Comparable b) {
+        if (a == null && b == null) return 0;
+        if (a == null) return -1;
+        if (b == null) return 1;
+        return a.compareTo(b);
+    }
+
+    private Comparable getSortComparable(Object item, String column) {
+        Item it = (Item) item;
+        return switch (column) {
+            case "description" -> it.getDescription();
+            case "weight" -> it.getWeight();
+            case "volume" -> it.getVolume();
+            case "upc" -> it.getUpc();
+            case "quantity" -> it.getQuantity();
+            case "cost" -> it.getCost();
+            case "price" -> it.getPrice();
+            case "created_at" -> it.getCreatedAt();
+            default -> "";
+        };
+    }
+
+    private String getSortValue(Object item, String column) {
+        Item it = (Item) item;
+        return switch (column) {
+            case "description" -> it.getDescription();
+            case "weight" -> String.valueOf(it.getWeight());
+            case "volume" -> String.valueOf(it.getVolume());
+            case "upc" -> it.getUpc();
+            case "quantity" -> String.valueOf(it.getQuantity());
+            case "cost" -> it.getCost() != null ? it.getCost().toString() : "";
+            case "price" -> it.getPrice() != null ? it.getPrice().toString() : "";
+            case "created_at" -> it.getCreatedAt() != null ? it.getCreatedAt().toString() : "";
+            default -> "";
+        };
+    }
+
     /**
      * Retrieves an item by its unique identifier.
      *
