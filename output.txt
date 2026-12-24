@@ -1,0 +1,177 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/G:/tools/apache-maven-3.9.9/lib/jansi-2.4.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/G:/tools/apache-maven-3.9.9/lib/guava-33.2.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.example:item-service >----------------------
+[INFO] Building item-service 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The POM for com.example:common-logging:jar:1.0.0 is missing, no dependency information available
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ item-service ---
+[INFO] Deleting G:\code\java\item-service\target
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (prepare-agent) @ item-service ---
+[INFO] argLine set to -javaagent:C:\\Users\\User\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=G:\\code\\java\\item-service\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ item-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 8 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ item-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 7 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ item-service ---
+[INFO] Copying 2 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ item-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ item-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.itemservice.config.DatabaseConfigTest
+23:10:51.080 [main] INFO com.example.itemservice.config.DatabaseConfig -- Creating DataSource for PostgreSQL at localhost:5432
+23:10:51.126 [main] INFO com.example.itemservice.config.DatabaseConfig -- DatabaseConfig initialized
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.175 s -- in com.example.itemservice.config.DatabaseConfigTest
+[INFO] Running com.example.itemservice.config.JpaConfigTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.example.itemservice.config.JpaConfigTest
+[INFO] Running com.example.itemservice.controller.ItemControllerTest
+23:10:51.460 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.itemservice.controller.ItemControllerTest]: ItemControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:10:51.648 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.itemservice.ItemServiceApplication for test class com.example.itemservice.controller.ItemControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.3)
+
+2026-12-23 23:10:52.721 [main] INFO  c.e.i.controller.ItemControllerTest - Starting ItemControllerTest v0.0.1-SNAPSHOT using Java 25.0.5.1 with PID 8496 (started by User in G:\code\java\item-service)
+2026-12-23 23:10:52.722 [main] DEBUG c.e.i.controller.ItemControllerTest - Running with Spring Boot v4.0.3, Spring v7.0.5
+2026-12-23 23:10:52.723 [main] INFO  c.e.i.controller.ItemControllerTest - No active profile set, falling back to 1 default profile: "default"
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+2026-12-23 23:10:53.341 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.0.1.Final
+WARNING: A Java agent has been loaded dynamically (C:\Users\User\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-23 23:10:55.414 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-23 23:10:55.414 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-23 23:10:55.417 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 3 ms
+2026-12-23 23:10:55.458 [main] INFO  c.e.i.controller.ItemControllerTest - Started ItemControllerTest in 3.579 seconds (process running for 5.819)
+2026-12-23 23:10:55.946 [main] WARN  o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.example.itemservice.model.Item> com.example.itemservice.controller.ItemController.createItem(com.example.itemservice.model.Item) with 5 errors: [Field error in object 'item' on field 'weight': rejected value [-1.0]; codes [DecimalMin.item.weight,DecimalMin.weight,DecimalMin.java.lang.Double,DecimalMin]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [item.weight,weight]; arguments []; default message [weight],true,0.001]; default message [Weight must be greater than 0]] [Field error in object 'item' on field 'upc': rejected value []; codes [NotBlank.item.upc,NotBlank.upc,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [item.upc,upc]; arguments []; default message [upc]]; default message [UPC is required]] [Field error in object 'item' on field 'upc': rejected value []; codes [Pattern.item.upc,Pattern.upc,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [item.upc,upc]; arguments []; default message [upc],[Ljakarta.validation.constraints.Pattern$Flag;@6da0228a,^[A-Z0-9]{12}$]; default message [UPC must be 12 characters alphanumeric]] [Field error in object 'item' on field 'description': rejected value []; codes [NotBlank.item.description,NotBlank.description,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [item.description,description]; arguments []; default message [description]]; default message [Description is required]] [Field error in object 'item' on field 'volume': rejected value [0.0]; codes [DecimalMin.item.volume,DecimalMin.volume,DecimalMin.java.lang.Double,DecimalMin]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [item.volume,volume]; arguments []; default message [volume],true,0.001]; default message [Volume must be greater than 0]] ]
+2026-12-23 23:10:56.198 [main] WARN  o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public org.springframework.http.ResponseEntity<com.example.itemservice.model.Item> com.example.itemservice.controller.ItemController.updateItem(java.util.UUID,com.example.itemservice.model.Item) with 5 errors: [Field error in object 'item' on field 'upc': rejected value []; codes [NotBlank.item.upc,NotBlank.upc,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [item.upc,upc]; arguments []; default message [upc]]; default message [UPC is required]] [Field error in object 'item' on field 'description': rejected value []; codes [NotBlank.item.description,NotBlank.description,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [item.description,description]; arguments []; default message [description]]; default message [Description is required]] [Field error in object 'item' on field 'upc': rejected value []; codes [Pattern.item.upc,Pattern.upc,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [item.upc,upc]; arguments []; default message [upc],[Ljakarta.validation.constraints.Pattern$Flag;@6da0228a,^[A-Z0-9]{12}$]; default message [UPC must be 12 characters alphanumeric]] [Field error in object 'item' on field 'volume': rejected value [0.0]; codes [DecimalMin.item.volume,DecimalMin.volume,DecimalMin.java.lang.Double,DecimalMin]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [item.volume,volume]; arguments []; default message [volume],true,0.001]; default message [Volume must be greater than 0]] [Field error in object 'item' on field 'weight': rejected value [-1.0]; codes [DecimalMin.item.weight,DecimalMin.weight,DecimalMin.java.lang.Double,DecimalMin]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [item.weight,weight]; arguments []; default message [weight],true,0.001]; default message [Weight must be greater than 0]] ]
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.037 s -- in com.example.itemservice.controller.ItemControllerTest
+[INFO] Running com.example.itemservice.ItemServiceApplicationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.example.itemservice.ItemServiceApplicationTest
+[INFO] Running com.example.itemservice.model.ItemTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in com.example.itemservice.model.ItemTest
+[INFO] Running com.example.itemservice.repository.ItemRepositoryTest
+2026-12-23 23:10:56.309 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.itemservice.repository.ItemRepositoryTest]: ItemRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-23 23:10:56.340 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.itemservice.ItemServiceApplication for test class com.example.itemservice.repository.ItemRepositoryTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.3)
+
+2026-12-23 23:10:56.415 [main] INFO  c.e.i.repository.ItemRepositoryTest - Starting ItemRepositoryTest v0.0.1-SNAPSHOT using Java 25.0.5.1 with PID 8496 (started by User in G:\code\java\item-service)
+2026-12-23 23:10:56.416 [main] DEBUG c.e.i.repository.ItemRepositoryTest - Running with Spring Boot v4.0.3, Spring v7.0.5
+2026-12-23 23:10:56.416 [main] INFO  c.e.i.repository.ItemRepositoryTest - No active profile set, falling back to 1 default profile: "default"
+2026-12-23 23:10:56.605 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-23 23:10:56.650 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 34 ms. Found 1 JPA repository interface.
+2026-12-23 23:10:56.703 [main] INFO  o.s.b.j.t.a.TestDatabaseAutoConfiguration$EmbeddedDataSourceBeanFactoryPostProcessor - Replacing 'dataSource' DataSource bean with embedded version
+2026-12-23 23:10:56.763 [main] INFO  o.s.j.d.e.EmbeddedDatabaseFactory - Starting embedded database: url='jdbc:h2:mem:04900a7b-204b-4939-8eea-3af150471394;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+2026-12-23 23:10:57.174 [main] INFO  org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-23 23:10:57.252 [main] INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.4.Final
+2026-12-23 23:10:57.695 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-23 23:10:57.836 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:04900a7b-204b-4939-8eea-3af150471394]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: 04900A7B-204B-4939-8EEA-3AF150471394/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-23 23:10:58.907 [main] INFO  org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: drop table if exists item cascade 
+Hibernate: create table item (cost numeric(10,2), price numeric(10,2), quantity integer check ((quantity>=0)), volume float(53) not null, weight float(53) not null, created_at timestamp(6), updated_at timestamp(6), id uuid not null, description varchar(255) not null, upc varchar(255) not null unique, primary key (id))
+2026-12-23 23:10:58.956 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-23 23:10:59.051 [main] INFO  o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-23 23:10:59.258 [main] INFO  c.e.i.repository.ItemRepositoryTest - Started ItemRepositoryTest in 2.91 seconds (process running for 9.618)
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: select i1_0.id,i1_0.cost,i1_0.created_at,i1_0.description,i1_0.price,i1_0.quantity,i1_0.upc,i1_0.updated_at,i1_0.volume,i1_0.weight from item i1_0
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: select count(*) from item i1_0 where i1_0.id=?
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: update item set cost=?,description=?,price=?,quantity=?,upc=?,updated_at=?,volume=?,weight=? where id=?
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: select i1_0.id,i1_0.cost,i1_0.created_at,i1_0.description,i1_0.price,i1_0.quantity,i1_0.upc,i1_0.updated_at,i1_0.volume,i1_0.weight from item i1_0 where i1_0.upc=?
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: select i1_0.id from item i1_0 where i1_0.upc=? fetch first ? rows only
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: select i1_0.id,i1_0.cost,i1_0.created_at,i1_0.description,i1_0.price,i1_0.quantity,i1_0.upc,i1_0.updated_at,i1_0.volume,i1_0.weight from item i1_0 where i1_0.id=?
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: update item set cost=?,description=?,price=?,quantity=?,upc=?,updated_at=?,volume=?,weight=? where id=?
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: select i1_0.id,i1_0.cost,i1_0.created_at,i1_0.description,i1_0.price,i1_0.quantity,i1_0.upc,i1_0.updated_at,i1_0.volume,i1_0.weight from item i1_0 where i1_0.upc=?
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: select count(*) from item i1_0 where i1_0.id=?
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: select i1_0.id from item i1_0 where i1_0.upc=? fetch first ? rows only
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: select count(*) from item i1_0 where i1_0.id=?
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: select count(*) from item i1_0
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into item (cost,created_at,description,price,quantity,upc,updated_at,volume,weight,id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: update item set cost=?,description=?,price=?,quantity=?,upc=?,updated_at=?,volume=?,weight=? where id=?
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.930 s -- in com.example.itemservice.repository.ItemRepositoryTest
+[INFO] Running com.example.itemservice.service.ItemServiceTest
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.240 s -- in com.example.itemservice.service.ItemServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 75, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ item-service ---
+[INFO] Loading execution data file G:\code\java\item-service\target\jacoco.exec
+[INFO] Analyzed bundle 'item-service' with 6 classes
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (default-cli) @ item-service ---
+[INFO] Loading execution data file G:\code\java\item-service\target\jacoco.exec
+[INFO] Analyzed bundle 'item-service' with 6 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.104 s
+[INFO] Finished at: 2026-12-23T23:11:01-06:00
+[INFO] ------------------------------------------------------------------------

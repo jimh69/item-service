@@ -148,6 +148,87 @@ class ItemServiceTest {
         verify(itemRepository).findByUpc("NONEXISTENT");
     }
 
+    // searchItems() Tests
+
+    @Test
+    void searchItems_ShouldReturnItemWhenFound() {
+        String searchQuery = "Test";
+        Item item1 = Item.builder()
+                .id(UUID.randomUUID())
+                .description("Test Item 1")
+                .weight(1.0)
+                .volume(1.0)
+                .upc("A1B2C3D4E5F6")
+                .build();
+
+        when(itemRepository.findByDescriptionContainingIgnoreCase(searchQuery))
+                .thenReturn(List.of(item1));
+
+        List<Item> result = itemService.searchItems(searchQuery);
+
+        assertFalse(result.isEmpty());
+        assertEquals("Test Item 1", result.get(0).getDescription());
+
+        verify(itemRepository).findByDescriptionContainingIgnoreCase(searchQuery);
+    }
+
+    @Test
+    void searchItems_ShouldReturnEmptyListWhenNoMatches() {
+        when(itemRepository.findByDescriptionContainingIgnoreCase("nonexistent"))
+                .thenReturn(List.of());
+
+        List<Item> result = itemService.searchItems("nonexistent");
+
+        assertTrue(result.isEmpty());
+        verify(itemRepository).findByDescriptionContainingIgnoreCase("nonexistent");
+    }
+
+    // updateItem() Test: update with same UPC (no conflict)
+
+    @Test
+    void updateItem_ShouldUpdateWithSameUPC() {
+        UUID itemId = UUID.randomUUID();
+        Item existingItem = Item.builder()
+                .id(itemId)
+                .description("Old Description")
+                .weight(1.0)
+                .volume(1.0)
+                .upc("A1B2C3D4E5F6")
+                .build();
+
+        Item updatedItem = Item.builder()
+                .id(itemId)
+                .description("New Description")
+                .weight(2.0)
+                .volume(2.0)
+                .upc("A1B2C3D4E5F6") // Same UPC - no conflict check needed
+                .build();
+
+        when(itemRepository.findById(itemId)).thenReturn(Optional.of(existingItem));
+        when(itemRepository.save(any(Item.class))).thenReturn(updatedItem);
+
+        Item result = itemService.updateItem(
+                itemId,
+                "New Description",
+                2.0,
+                2.0,
+                "A1B2C3D4E5F6", // Same UPC
+                null,
+                null,
+                null
+        );
+
+        assertNotNull(result);
+        assertEquals("New Description", result.getDescription());
+        assertEquals(2.0, result.getWeight());
+        assertEquals(2.0, result.getVolume());
+
+        verify(itemRepository).findById(itemId);
+        verify(itemRepository).save(any(Item.class));
+        // existsByUpc should NOT be called because upc matches existing item's UPC
+        verify(itemRepository, never()).existsByUpc("A1B2C3D4E5F6");
+    }
+
     // getAllItems() Tests
 
     @Test
