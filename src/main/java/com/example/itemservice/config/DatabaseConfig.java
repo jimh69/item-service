@@ -21,7 +21,7 @@ public class DatabaseConfig {
             @Value("${database.port:5432}") String port,
             @Value("${database.name:testbed}") String name,
             @Value("${database.username:postgres}") String username,
-            @Value("${database.password:}") String password,
+            @Value("${database.password:${DB_PW:}}") String password,
             @Value("${database.driver-class-name:org.postgresql.Driver}") String driverClassName,
             @Value("${database.pool-size:5}") int poolSize,
             @Value("${database.timeout:10000}") int timeout) {
