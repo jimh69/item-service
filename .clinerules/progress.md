@@ -28,6 +28,8 @@
 - **Timestamp Management**: Automatic createdAt and updatedAt timestamps
 - **UPC Uniqueness**: Validation prevents duplicate UPC codes
 - **Data Persistence**: PostgreSQL database with Spring Data JPA and HikariCP connection pooling
+- **Migration Scripts**: Database schema management (V1__create_item_table.sql, V2__add_quantity_cost_price_columns.sql in src/main/resources/db/migration)
+- **Entity Mapping**: JPA annotations for database tables (Item.java with @Entity, @Table, @CreationTimestamp, @UpdateTimestamp)
 
 ### Input Validation
 - **Field Validation**: Jakarta Bean Validation for all required fields
@@ -42,6 +44,8 @@
 - **Documentation**: Comprehensive JavaDoc comments throughout
 - **Code Style**: Follows Google Java Style Guide
 - **Factory Method Pattern**: Static create() method for consistent item instantiation
+- **Unit Tests**: JUnit 5 tests for service and repository layers 
+- **Test Coverage**: JaCoCo 0.8.16 plugin configured and generating reports at `target/site/jacoco/index.html` 
 
 ### Production Readiness
 - **Structured Logging**: Logback configuration with separate appenders for requests, responses, and service logs
@@ -54,14 +58,12 @@
 - **Configuration Monitoring**: ConfigServerConnectionMonitor provides detailed connection logging
 - **Database Migration Scripts**: V1__create_item_table.sql for future Spring Data JPA integration
 - **Enhanced Configuration**: ConfigPoller with automatic polling and manual refresh capabilities
-- **Production Logging**: Logback configuration with structured logging and UTC timezone
+- **Production Logging**: Structured logback configuration with UTC timezone, correlation IDs, and separate appenders (request/response/service)
 
 ## What's Left to Build 🚧
 
 ### Testing Infrastructure
-- **Unit Tests**: JUnit 5 tests for service and repository layers ✅ (68 tests across 4 classes: ItemTest, ItemRepositoryTest, ItemServiceTest, ItemControllerTest; all pass with 0 failures/errors)
 - **Integration Tests**: End-to-end API testing including configuration management — **X**: No dedicated e2e tests; manual test script `test-api.bat` exists for ad-hoc verification; config polling/refresh endpoints not tested automatically
-- **Test Coverage**: JaCoCo 0.8.16 plugin configured and generating reports at `target/site/jacoco/index.html` — Lines: ~83.6% (goal >90% — noted gap; see config/DB/search test gaps); Branches: ~90% (meets goal >85%); Methods: ~71% (below >80% goal)
 - **Configuration Testing**: Manual testing of configuration polling and refresh via application.yml `spring.cloud.config.import: optional:configserver:` and `CONFIG_SERVER_URI` env var; no automated unit tests for `/config/status` or `/config/refresh` endpoints
 
 ### Production Readiness
@@ -73,14 +75,8 @@
 ### Monitoring & Observability
 - **Health Checks**: Spring Boot Actuator endpoints — **X**: Ready (actuator dependency present) but no custom health indicators implemented
 - **Metrics**: Performance and usage metrics — **X**: Not integrated
-- **Logging Enhancement**: Structured logging with correlation IDs — ✅ Logback configured with separate appenders (request/response/service); correlation IDs present in log pattern
-- **Monitoring Integration**: Prometheus/Grafana support — **X**: Not configured; logging provides operational visibility
 
-### Database Integration
-- **Spring Data JPA**: Database persistence layer ✅ (pom.xml includes spring-boot-starter-data-jpa; ItemRepository extends JpaRepository<Item, UUID>)
-- **Entity Mapping**: JPA annotations for database tables ✅ (Item.java with @Entity, @Table, @CreationTimestamp, @UpdateTimestamp)
-- **Migration Scripts**: Database schema management ✅ (V1__create_item_table.sql, V2__add_quantity_cost_price_columns.sql in src/main/resources/db/migration)
-- **Connection Pooling**: Database connection optimization ✅ (HikariCP via spring-boot-starter-data-jpa)
+- **Monitoring Integration**: Prometheus/Grafana support — **X**: Not configured; logging provides operational visibility
 
 ### Advanced Features
 - **Caching Layer**: Redis or in-memory caching for performance — **X**: Known limitation; no caching abstraction
