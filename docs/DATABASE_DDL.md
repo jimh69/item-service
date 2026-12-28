@@ -9,18 +9,22 @@ This document describes the database schema for the Item Service, which stores i
 The database connection is configured through Spring Cloud Config with the following properties (from the `dev` profile):
 
 ```yaml
-database:
-  host: localhost
-  port: 5432
-  name: testbed
-  username: postgres
-  password: falcon69
-  driver-class-name: org.postgresql.Driver
-  dialect: org.hibernate.dialect.PostgreSQLDialect
-  pool-size: 5
-  timeout: 10000
-  debug: true
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/testbed
+    username: postgres
+    password: ${DB_PW:}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 10000
 ```
+
+The datasource uses Spring Boot's standard `spring.datasource.*` properties.
+Spring Boot's auto-configuration creates and configures the HikariCP pool;
+no programmatic `DataSource` configuration is required. Supply the password
+through the `DB_PW` environment variable (or directly in the config-server
+repository for non-dev environments).
 
 ## Spring Cloud Config Retry Configuration
 
