@@ -3,6 +3,10 @@ package com.example.itemservice.controller;
 import com.example.itemservice.model.Item;
 import com.example.itemservice.pagination.*;
 import com.example.itemservice.service.ItemService;
+import io.github.resilience4j.bulkhead.annotation.Bulkhead;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
+import io.github.resilience4j.retry.annotation.Retry;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,6 +34,10 @@ import java.util.UUID;
  */
 @RestController
 @RequestMapping("/api/v1/items")
+@RateLimiter(name = "itemServiceRL")
+@Bulkhead(name = "itemServiceBH")
+@CircuitBreaker(name = "itemServiceCB")
+@Retry(name = "itemServiceRetry")
 public class ItemController {
     
     private final ItemService itemService;
