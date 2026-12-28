@@ -53,6 +53,7 @@
 - **Error Handling**: Comprehensive error responses with appropriate HTTP status codes
 - **Documentation**: Swagger/OpenAPI integration for API documentation and testing
 - **Health Monitoring**: Ready for Spring Boot Actuator integration for health checks and metrics
+- **Rate Limiting**: Protection against API abuse
 
 ### Advanced Features
 - **Configuration Monitoring**: ConfigServerConnectionMonitor provides detailed connection logging
@@ -70,7 +71,6 @@
 - **Authentication**: Spring Security integration for API protection. NOTE: must be implemented BEFORE RBAC authorization.
 - **Authorization**: Role-based access control — **X**: Same as above
 - **API Versioning**: Support for multiple API versions — **X**: Not implemented
-- **Rate Limiting**: Protection against API abuse — **X**: Not implemented
 
 ### Monitoring & Observability
 - **Health Checks**: Spring Boot Actuator endpoints — **X**: Ready (actuator dependency present) but no custom health indicators implemented

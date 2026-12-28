@@ -53,3 +53,36 @@ springdoc:
     filter: true
 
 spring.web.resources.add-mappings: false
+
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      itemServiceCB:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 20
+        failureRateThreshold: 50
+        waitDurationInOpenState: 5s
+        permittedNumberOfCallsInHalfOpenState: 3
+  ratelimiter:
+    instances:
+      itemServiceRL:
+        registerHealthIndicator: true
+        limitForPeriod: 10
+        limitRefreshPeriod: 1s
+        timeoutDuration: 100ms
+  retry:
+    instances:
+      itemServiceRetry:
+        registerHealthIndicator: true
+        maxAttempts: 3
+        waitDuration: 200ms
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2
+  bulkhead:
+    instances:
+      itemServiceBH:
+        registerHealthIndicator: true
+        maxConcurrentCalls: 10
+        maxWaitDuration: 100ms
