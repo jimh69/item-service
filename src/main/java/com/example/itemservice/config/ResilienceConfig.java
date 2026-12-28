@@ -2,6 +2,7 @@ package com.example.itemservice.config;
 
 import io.github.resilience4j.bulkhead.BulkheadConfig;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerConfig;
+import io.github.resilience4j.core.IntervalFunction;
 import io.github.resilience4j.ratelimiter.RateLimiterConfig;
 import io.github.resilience4j.retry.RetryConfig;
 import org.springframework.context.annotation.Bean;
@@ -61,9 +62,7 @@ public class ResilienceConfig {
     public RetryConfig retryConfig() {
         return RetryConfig.custom()
                 .maxAttempts(3)
-                .waitDuration(Duration.ofMillis(200))
-                .enableExponentialBackoff(true)
-                .exponentialBackoffMultiplier(2)
+                .intervalFunction(IntervalFunction.ofExponentialBackoff(Duration.ofMillis(200), 2.0))
                 .build();
     }
 

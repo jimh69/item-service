@@ -64,24 +64,24 @@
 ## What's Left to Build 🚧
 
 ### Testing Infrastructure
-- **Integration Tests**: End-to-end API testing including configuration management — **X**: No dedicated e2e tests; manual test script `test-api.bat` exists for ad-hoc verification; config polling/refresh endpoints not tested automatically
+- **Integration Tests**: End-to-end API testing including configuration management: No dedicated e2e tests; manual test script `test-api.bat` exists for ad-hoc verification; config polling/refresh endpoints not tested automatically
 - **Configuration Testing**: Manual testing of configuration polling and refresh via application.yml `spring.cloud.config.import: optional:configserver:` and `CONFIG_SERVER_URI` env var; no automated unit tests for `/config/status` or `/config/refresh` endpoints
 
 ### Production Readiness
 - **Authentication**: Spring Security integration for API protection. NOTE: must be implemented BEFORE RBAC authorization.
-- **Authorization**: Role-based access control — **X**: Same as above
-- **API Versioning**: Support for multiple API versions — **X**: Not implemented
+- **Authorization**: Role-based access control: Same as above
+- **API Versioning**: Support for multiple API versions: Not implemented
 
 ### Monitoring & Observability
-- **Health Checks**: Spring Boot Actuator endpoints — **X**: Ready (actuator dependency present) but no custom health indicators implemented
-- **Metrics**: Performance and usage metrics — **X**: Not integrated
+- **Health Checks**: Spring Boot Actuator endpoints: Ready (actuator dependency present) but no custom health indicators implemented
+- **Metrics**: Performance and usage metrics: Not integrated
 
-- **Monitoring Integration**: Prometheus/Grafana support — **X**: Not configured; logging provides operational visibility
+- **Monitoring Integration**: Prometheus/Grafana support: Not configured; logging provides operational visibility
 
 ### Advanced Features
-- **Caching Layer**: Redis or in-memory caching for performance — **X**: Known limitation; no caching abstraction
-- **Bulk Operations**: Import/export functionality — **X**: Not implemented
-- **Advanced Search**: Full-text search capabilities — **X**: Linear `findByDescriptionContainingIgnoreCase` search only; no Elasticsearch/FTS
+- **Caching Layer**: Redis or in-memory caching for performance: Known limitation; no caching abstraction
+- **Bulk Operations**: Import/export functionality: Not implemented
+- **Advanced Search**: Full-text search capabilities: Linear `findByDescriptionContainingIgnoreCase` search only; no Elasticsearch/FTS
 
 ## Current Status
 
