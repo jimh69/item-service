@@ -67,7 +67,7 @@
 - **Configuration Testing**: Manual testing of configuration polling and refresh via application.yml `spring.cloud.config.import: optional:configserver:` and `CONFIG_SERVER_URI` env var; no automated unit tests for `/config/status` or `/config/refresh` endpoints
 
 ### Production Readiness
-- **Authentication**: Spring Security integration for API protection — **X**: Intentionally absent for MVP; flagged as high-priority future enhancement
+- **Authentication**: Spring Security integration for API protection. NOTE: must be implemented BEFORE RBAC authorization.
 - **Authorization**: Role-based access control — **X**: Same as above
 - **API Versioning**: Support for multiple API versions — **X**: Not implemented
 - **Rate Limiting**: Protection against API abuse — **X**: Not implemented
