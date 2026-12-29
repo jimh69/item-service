@@ -52,7 +52,15 @@ import static org.mockito.Mockito.when;
 @SpringBootTest(classes = ItemControllerResilienceTest.TestApplication.class, properties = {
         "spring.cloud.config.enabled=false",
         "spring.cloud.bootstrap.enabled=false",
-        "spring.main.web-application-type=none"
+        "spring.main.web-application-type=none",
+        "spring.datasource.url=jdbc:h2:mem:testdb",
+        "spring.datasource.driverClassName=org.h2.Driver",
+        "spring.datasource.username=sa",
+        "spring.datasource.password=password",
+        "spring.jpa.database-platform=org.hibernate.dialect.H2Dialect",
+        "spring.jpa.hibernate.ddl-auto=create-drop",
+        "spring.jpa.generate-ddl=true",
+        "spring.jpa.show-sql=false"
 })
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class ItemControllerResilienceTest {
