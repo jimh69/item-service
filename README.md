@@ -140,6 +140,21 @@ The repository interface is designed to be easily replaceable with Spring Data J
 2. Create a database-backed implementation of `ItemRepository`
 3. Configure database connection in `application.properties`
 
+## Security
+
+The API is a stateless OAuth2 Resource Server secured with Keycloak-issued JWTs
+(Spring Security OAuth2 Resource Server; no legacy Keycloak adapter).
+
+- `GET` endpoints under `/api/v1/items` are public.
+- `POST`, `PUT`, `PATCH`, and `DELETE` endpoints require the `ADMIN` client role.
+- All other requests require authentication.
+- Keycloak issuer URI and API client ID are supplied by Spring Cloud Config
+  (`config-data/item-service/application.yml`), overridable via
+  `KEYCLOAK_ISSUER_URI` and `KEYCLOAK_CLIENT_ID`.
+
+See [docs/keycloak-setup.md](docs/keycloak-setup.md) for Keycloak configuration
+and curl verification steps.
+
 ## Testing
 
 Use the provided `test-api.bat` script to test the API endpoints:

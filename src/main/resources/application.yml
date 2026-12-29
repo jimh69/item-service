@@ -63,6 +63,10 @@ springdoc:
     operations-sorter: method
     tags-sorter: alpha
     filter: true
+    persist-authorization: true
+    oauth:
+      client-id: ${KEYCLOAK_CLIENT_ID:item-api}
+      client-secret: ${KEYCLOAK_CLIENT_SECRET:}
 
 spring.web.resources.add-mappings: false
 
