@@ -8,7 +8,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.3</version>
+        <version>4.1.4</version>
         <relativePath/>
     </parent>
 
@@ -20,12 +20,12 @@
 
     <properties>
         <java.version>21</java.version>
-        <spring-cloud.version>2025.1.1</spring-cloud.version>
-        <!-- Verify latest patch compatible with Spring Boot 4.0.x -->
-        <springdoc.version>3.0.0</springdoc.version>
+        <spring-cloud.version>2025.1.6</spring-cloud.version>
+        <!-- springdoc 3.1.x is built for Spring Boot 4.1.x -->
+        <springdoc.version>3.1.1</springdoc.version>
         <jacoco.version>0.8.16</jacoco.version>
-        <resilience4j.version>2.3.0</resilience4j.version>
-        <dotenv.version>2.3.2</dotenv.version>
+        <resilience4j.version>2.4.0</resilience4j.version>
+        <dotenv.version>3.2.0</dotenv.version>
     </properties>
 
     <dependencies>
@@ -75,9 +75,16 @@
             <version>${springdoc.version}</version>
         </dependency>
 
+        <!-- Spring Boot 4.x starter; not managed by resilience4j-bom, so pin the version -->
         <dependency>
             <groupId>io.github.resilience4j</groupId>
-            <artifactId>resilience4j-spring-boot3</artifactId>
+            <artifactId>resilience4j-spring-boot4</artifactId>
+            <version>${resilience4j.version}</version>
+        </dependency>
+        <!-- AspectJ is required for Resilience4j annotations (@CircuitBreaker, @Retry, ...) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aspectj</artifactId>
         </dependency>
         <dependency>
             <groupId>io.github.resilience4j</groupId>
@@ -127,17 +134,19 @@
 
     <dependencyManagement>
         <dependencies>
-            <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-dependencies</artifactId>
-                <version>${spring-cloud.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
+            <!-- Imported before spring-cloud-dependencies so Resilience4j 2.4.0 wins;
+                 spring-cloud 2025.1.x still manages Resilience4j 2.3.0. -->
             <dependency>
                 <groupId>io.github.resilience4j</groupId>
                 <artifactId>resilience4j-bom</artifactId>
                 <version>${resilience4j.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -196,7 +205,7 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>properties-maven-plugin</artifactId>
-                <version>1.1.0</version>
+                <version>1.5.0</version>
                 <executions>
                     <execution>
                         <phase>initialize</phase>

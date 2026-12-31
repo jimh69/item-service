@@ -60,10 +60,11 @@ The Item Service API is fully functional and production-ready with all planned f
 - **Validation Strategy**: Multi-layer validation using Jakarta Bean Validation at model and controller levels
 
 ### Technology Choices
-- **Spring Boot 4.0.2**: Latest stable version with Jakarta EE 9+ support and enhanced features
-- **Spring Cloud 2025.1.1**: Modern cloud-native configuration management
+- **Spring Boot 4.1.4**: Current supported release line with Jakarta EE support and enhanced features
+- **Spring Cloud 2025.1.6**: Modern cloud-native configuration management
 - **Java 21**: Latest LTS version with modern features and performance improvements
-- **Lombok 1.18.32**: Code generation to minimize boilerplate while maintaining code readability
+- **Lombok 1.18.48**: Code generation to minimize boilerplate while maintaining code readability (managed by Spring Boot parent)
+- **Resilience4j 2.4.0**: Fault tolerance via `resilience4j-spring-boot4` + `spring-boot-starter-aspectj`
 - **Maven 3.9.9**: Latest stable build tool with Spring Boot integration
 - **Springdoc OpenAPI**: Modern Swagger integration for API documentation
 
@@ -161,10 +162,11 @@ The project is ready for production enhancement with the following priorities:
 - **Validation Strategy**: Multi-layer validation using Jakarta Bean Validation at model and controller levels
 
 ### Technology Choices
-- **Spring Boot 4.0.2**: Latest stable version with Jakarta EE 9+ support and enhanced features
-- **Spring Cloud 2025.1.1**: Modern cloud-native configuration management
+- **Spring Boot 4.1.4**: Current supported release line with Jakarta EE support and enhanced features
+- **Spring Cloud 2025.1.6**: Modern cloud-native configuration management
 - **Java 21**: Latest LTS version with modern features and performance improvements
-- **Lombok 1.18.32**: Code generation to minimize boilerplate while maintaining code readability
+- **Lombok 1.18.48**: Code generation to minimize boilerplate while maintaining code readability (managed by Spring Boot parent)
+- **Resilience4j 2.4.0**: Fault tolerance via `resilience4j-spring-boot4` + `spring-boot-starter-aspectj`
 - **Maven 3.9.9**: Latest stable build tool with Spring Boot integration
 - **Springdoc OpenAPI**: Modern Swagger integration for API documentation
 

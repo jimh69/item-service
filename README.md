@@ -14,11 +14,17 @@ A RESTful API built with Spring Boot for managing a collection of items. This se
 
 ## Tech Stack
 
-- **Java 21**
-- **Spring Boot 3.2.2**
+- **Java 21** (LTS)
+- **Spring Boot 4.1.4**
+- **Spring Cloud 2025.1.6** (Config Client, compatible with Spring Boot 4.1.x)
 - **Spring Web** (REST controllers)
 - **Spring Validation** (input validation)
-- **Lombok** (code generation)
+- **Spring Security** (OAuth2 resource server, JWT via Keycloak)
+- **Resilience4j 2.4.0** (`resilience4j-spring-boot4`)
+- **Springdoc OpenAPI 3.1.1** (Swagger UI, compatible with Spring Boot 4.1.x)
+- **Lombok 1.18.48** (code generation, managed by Spring Boot parent)
+- **PostgreSQL** + **Spring Data JPA** (H2 for tests)
+- **JaCoCo 0.8.16** (test coverage)
 - **Maven** (build tool)
 
 ## Project Structure

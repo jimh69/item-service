@@ -132,8 +132,8 @@ The application is designed for growth and production deployment:
 5. **Configuration Management**: Spring Cloud Config integration for production-ready externalized configuration
 
 ### Technology Stack
-1. **Spring Boot 4.0.2**: Latest stable version with Jakarta EE 9+ support and enhanced features
-2. **Spring Cloud 2025.1.1**: Modern cloud-native configuration management
+1. **Spring Boot 4.1.4**: Current supported release line with Jakarta EE support and enhanced features
+2. **Spring Cloud 2025.1.6**: Modern cloud-native configuration management
 3. **Java 21**: Latest LTS version with modern features and performance improvements
 4. **Maven 3.9.9**: Latest stable build tool with Spring Boot integration
 5. **Jakarta Bean Validation**: Industry-standard validation framework

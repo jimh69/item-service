@@ -33,7 +33,7 @@
 - **Logging Tests**: Verify proper logging at different levels
 
 ### 4. **Item Controller Tests** (src/test/java/com/example/itemservice/controller/ItemControllerTest.java)
-- **Versioning**: assume Spring Boot 4.0.3 and Java 21
+- **Versioning**: assume Spring Boot 4.1.4 and Java 21
 - **REST Endpoint Tests**: Focus on validation and error handling
   - GET /api/v1/items: Success, empty
   - GET /api/v1/items/{id}: Found, not found
