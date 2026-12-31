@@ -17,7 +17,7 @@ This service provides comprehensive CRUD operations for items with thread-safe i
 ## Project Goals
 1. Provide a clean, well-documented REST API for item management
 2. Implement thread-safe operations for concurrent access
-3. Use modern Java practices with Spring Boot 3.x and Spring Cloud 2025.1.1
+3. Use modern Java practices with Spring Boot 4.1.x and Spring Cloud 2025.1.x
 4. Design for easy database integration in the future
 5. Include comprehensive input validation and error handling
 6. Implement externalized configuration management with Spring Cloud Config
@@ -44,12 +44,14 @@ This service provides comprehensive CRUD operations for items with thread-safe i
 
 ## Technical Constraints
 - **Java Version**: 21 (minimum)
-- **Spring Boot**: 4.0.2
-- **Spring Cloud**: 2025.1.1
+- **Spring Boot**: 4.1.4
+- **Spring Cloud**: 2025.1.6
+- **Resilience4j**: 2.4.0 (`resilience4j-spring-boot4`)
+- **Springdoc OpenAPI**: 3.1.1
 - **Build Tool**: Maven 3.9.9
 - **Storage**: Spring Data JPA with PostgreSQL
 - **Validation**: Jakarta Bean Validation
-- **Code Generation**: Lombok 1.18.32
+- **Code Generation**: Lombok 1.18.48
 - **Configuration**: Spring Cloud Config Server
 - **Logging**: Logback with structured logging
 

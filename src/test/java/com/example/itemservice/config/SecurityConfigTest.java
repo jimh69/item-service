@@ -25,7 +25,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest(controllers = ItemController.class, properties = "spring.cloud.config.enabled=false")
+@WebMvcTest(controllers = ItemController.class, properties = {
+        "spring.cloud.config.enabled=false",
+        "security.oauth2.enabled=true"
+})
 @Import(SecurityConfig.class)
 class SecurityConfigTest {
 

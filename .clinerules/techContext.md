@@ -3,16 +3,21 @@
 ## Technologies Used
 
 ### Core Framework
-- **Java 21**: Modern Java version with latest features and performance improvements
-- **Spring Boot 4.0.2**: Framework for building production-ready applications
+- **Java 21**: Modern LTS Java version with latest features and performance improvements
+- **Spring Boot 4.1.4**: Framework for building production-ready applications (Spring Framework 7.0.x)
 - **Spring Web**: RESTful web services support
 - **Spring Validation**: Input validation using Jakarta Bean Validation
-- **Spring Cloud 2025.1.1**: Configuration management and cloud-native features
+- **Spring Cloud 2025.1.6**: Configuration management and cloud-native features (compatible with Spring Boot 4.0.x and 4.1.x)
 
 ### Build & Dependencies
 - **Maven 3.9.9**: Build automation and dependency management
-- **Lombok 1.18.32**: Code generation to reduce boilerplate (getters, setters, constructors)
+- **Lombok 1.18.48**: Code generation to reduce boilerplate (getters, setters, constructors); version managed by Spring Boot parent
 - **Spring Boot Starter Parent**: Parent POM for dependency management
+- **Resilience4j 2.4.0**: Fault tolerance (circuit breaker, retry, rate limiter, bulkhead) via `resilience4j-spring-boot4` + `spring-boot-starter-aspectj`
+- **Springdoc OpenAPI 3.1.1**: Swagger/OpenAPI documentation (built for Spring Boot 4.1.x)
+- **dotenv-java 3.2.0**: Loads `.env` files into system properties
+- **JaCoCo 0.8.16**: Test coverage reporting
+- **properties-maven-plugin 1.5.0**: Reads `.env` as project properties during the build
 
 ### Development Tools
 - **IntelliJ IDEA / VS Code**: IDE support with Spring Boot integration
@@ -69,8 +74,9 @@
 
 ### Compatibility Constraints
 - **Java Version**: Minimum Java 21 required
-- **Spring Boot**: Version 4.0.2 with Jakarta EE 9+ support
-- **Spring Cloud**: Version 2025.1.1 for configuration management
+- **Spring Boot**: Version 4.1.4 with Jakarta EE support (OSS support until Jul 2027)
+- **Spring Cloud**: Version 2025.1.6 for configuration management
+- **Compatibility**: `resilience4j-bom` is imported before `spring-cloud-dependencies` so Resilience4j 2.4.0 wins over the 2.3.0 version managed by Spring Cloud 2025.1.x
 - **Maven**: Compatible with Maven 3.6+
 - **Database**: PostgreSQL with Spring Data JPA integration
 
@@ -82,8 +88,11 @@
 - **Spring Boot Starter Security**: Authentication and authorization (OAuth2 Resource Server with JWT via Keycloak)
 - **Spring Cloud Starter Config**: Configuration management client
 - **Spring Boot Starter Data JPA**: JPA repository support with PostgreSQL
+- **Resilience4j Spring Boot 4 Starter**: Circuit breaker, retry, rate limiter, bulkhead annotations and configuration (`resilience4j-spring-boot4` 2.4.0)
+- **Spring Boot Starter AspectJ**: Required for Resilience4j annotations on Spring Boot 4
 - **Lombok**: Runtime dependency for generated code
 - **Springdoc OpenAPI**: Swagger/OpenAPI documentation
+- **dotenv-java**: Loads `.env` variables at startup
 
 ### Test Dependencies
 - **Spring Boot Starter Test**: Testing utilities and frameworks
