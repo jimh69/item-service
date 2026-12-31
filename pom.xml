@@ -25,6 +25,7 @@
         <springdoc.version>3.0.0</springdoc.version>
         <jacoco.version>0.8.16</jacoco.version>
         <resilience4j.version>2.3.0</resilience4j.version>
+        <dotenv.version>2.3.2</dotenv.version>
     </properties>
 
     <dependencies>
@@ -94,6 +95,13 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- Dotenv for loading .env files -->
+        <dependency>
+            <groupId>io.github.cdimascio</groupId>
+            <artifactId>dotenv-java</artifactId>
+            <version>${dotenv.version}</version>
+        </dependency>
+
         <!-- Test -->
         <dependency>
             <groupId>com.h2database</groupId>
@@ -148,7 +156,7 @@
                             <artifactId>lombok</artifactId>
                         </exclude>
                     </excludes>
-                </configuration>
+</configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -180,6 +188,26 @@
                         <goals>
                             <goal>report</goal>
                         </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Properties Maven Plugin to load .env as system properties -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>properties-maven-plugin</artifactId>
+                <version>1.1.0</version>
+                <executions>
+                    <execution>
+                        <phase>initialize</phase>
+                        <goals>
+                            <goal>read-project-properties</goal>
+                        </goals>
+                        <configuration>
+                            <files>
+                                <file>${project.basedir}/.env</file>
+                            </files>
+                        </configuration>
                     </execution>
                 </executions>
             </plugin>

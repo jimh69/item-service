@@ -20,10 +20,10 @@ import java.util.Map;
 /**
  * Security configuration for the Item Service API.
  *
- * <p>The service is a stateless OAuth2 resource server: bearer JWTs issued by
- * Keycloak are validated by Spring Security's OAuth2 Resource Server support.
- * Keycloak client roles are read from the {@code resource_access} claim and
- * mapped to Spring Security {@code ROLE_} authorities.</p>
+ * <p>By default (development mode), OAuth2 resource server security is disabled and all
+ * endpoints are accessible without JWT validation. To enable Keycloak JWT validation in
+ * production, set {@code security.oauth2.enabled=true} and provide a valid
+ * {@code spring.security.oauth2.resourceserver.jwt.issuer-uri}.</p>
  */
 @Configuration
 @EnableWebSecurity
@@ -31,21 +31,27 @@ public class SecurityConfig {
 
     private final String keycloakClientId;
 
+    private final boolean oauth2Enabled;
+
     /**
      * Constructs the security configuration.
      *
      * @param keycloakClientId the Keycloak client whose roles are mapped to authorities
+     * @param oauth2Enabled    whether OAuth2 resource server security is enabled
      */
     public SecurityConfig(
-            @Value("${app.security.keycloak.client-id:item-api}") String keycloakClientId) {
+            @Value("${app.security.keycloak.client-id:item-api}") String keycloakClientId,
+            @Value("${security.oauth2.enabled:false}") boolean oauth2Enabled) {
         this.keycloakClientId = keycloakClientId;
+        this.oauth2Enabled = oauth2Enabled;
     }
 
     /**
      * Defines the stateless security filter chain for the API.
      *
      * <p>Read access to items is public. Write operations require the
-     * {@code ADMIN} role. All other endpoints require authentication.</p>
+     * {@code ADMIN} role. All other endpoints require authentication.
+     * When OAuth2 is disabled (default), all requests are permitted for local development.</p>
      *
      * @param http the HTTP security builder
      * @return the configured security filter chain
@@ -57,22 +63,30 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers(
-                        "/swagger-ui.html",
-                        "/swagger-ui/**",
-                        "/v3/api-docs",
-                        "/v3/api-docs/**",
-                        "/v3/api-docs.yaml").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/v1/items", "/api/v1/items/**").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/v1/items", "/api/v1/items/**").hasRole("ADMIN")
-                .requestMatchers(HttpMethod.PUT, "/api/v1/items", "/api/v1/items/**").hasRole("ADMIN")
-                .requestMatchers(HttpMethod.PATCH, "/api/v1/items", "/api/v1/items/**").hasRole("ADMIN")
-                .requestMatchers(HttpMethod.DELETE, "/api/v1/items", "/api/v1/items/**").hasRole("ADMIN")
-                .anyRequest().authenticated()
-            )
-            .oauth2ResourceServer(oauth2 ->
+            .authorizeHttpRequests(auth -> {
+                auth
+                    .requestMatchers(
+                            "/swagger-ui.html",
+                            "/swagger-ui/**",
+                            "/v3/api-docs",
+                            "/v3/api-docs/**",
+                            "/v3/api-docs.yaml").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/api/v1/items", "/api/v1/items/**").permitAll()
+                    .requestMatchers(HttpMethod.POST, "/api/v1/items", "/api/v1/items/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.PUT, "/api/v1/items", "/api/v1/items/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.PATCH, "/api/v1/items", "/api/v1/items/**").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.DELETE, "/api/v1/items", "/api/v1/items/**").hasRole("ADMIN");
+                if (oauth2Enabled) {
+                    auth.requestMatchers("/**").authenticated();
+                } else {
+                    auth.requestMatchers("/**").permitAll();
+                }
+            });
+
+        if (oauth2Enabled) {
+            http.oauth2ResourceServer(oauth2 ->
                 oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(keycloakConverter())));
+        }
 
         return http.build();
     }
@@ -81,8 +95,7 @@ public class SecurityConfig {
      * Creates a converter that maps Keycloak client roles to Spring Security authorities.
      *
      * <p>Roles are read from {@code resource_access.<client-id>.roles} and each
-     * role is mapped to {@code ROLE_<role>}. Missing or malformed claims result
-     * in an empty authority collection.</p>
+     * role is mapped to Spring Security {@code ROLE_} authorities.</p>
      *
      * @return the Keycloak-aware JWT authentication converter
      */
