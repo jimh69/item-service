@@ -54,7 +54,7 @@ This service provides comprehensive CRUD operations for items with thread-safe i
 - **Logging**: Logback with structured logging
 
 ## Future Considerations
-- Authentication and authorization (Spring Security)
+- Authentication and authorization (Spring Security OAuth2 Resource Server with JWT and Keycloak roles)
 - API versioning
 - Caching layer (Redis)
 - Monitoring and metrics (Spring Boot Actuator)

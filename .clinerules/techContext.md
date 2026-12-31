@@ -65,7 +65,7 @@
 - **Input Validation**: All inputs validated using Jakarta Bean Validation
 - **Data Integrity**: UPC uniqueness enforced at repository level
 - **Error Handling**: Graceful error responses without exposing internal details
-- **No Authentication**: Basic implementation without security layer
+- **Spring Security**: For authentication and authorization (OAuth2 Resource Server with JWT via Keycloak)
 
 ### Compatibility Constraints
 - **Java Version**: Minimum Java 21 required
@@ -79,6 +79,7 @@
 ### Runtime Dependencies
 - **Spring Boot Starter Web**: Web MVC framework and embedded Tomcat
 - **Spring Boot Starter Validation**: Bean validation support
+- **Spring Boot Starter Security**: Authentication and authorization (OAuth2 Resource Server with JWT via Keycloak)
 - **Spring Cloud Starter Config**: Configuration management client
 - **Spring Boot Starter Data JPA**: JPA repository support with PostgreSQL
 - **Lombok**: Runtime dependency for generated code
@@ -90,7 +91,6 @@
 - **Mockito**: Mocking framework for unit tests
 
 ### Optional Dependencies (Future)
-- **Spring Security**: For authentication and authorization
 - **Spring Boot Actuator**: For monitoring and metrics
 - **Docker**: For containerization
 
@@ -157,7 +157,3 @@
 
 ### Future Enhancements
 - **Docker Support**: Containerization for consistent deployment
-- **Cloud Native**: Kubernetes and cloud platform support
-- **CI/CD**: GitHub Actions or similar for automated deployment
-- **Monitoring**: Integration with monitoring tools (Prometheus, Grafana)
-- **Authentication**: Spring Security integration for API protection

@@ -70,7 +70,7 @@ The Item Service API addresses the need for a simple, scalable solution to manag
 
 This service is designed as a foundation that can grow with business needs:
 - Scale to handle thousands of concurrent requests
-- Integrate with authentication/authorization systems
+- Integrate with authentication/authorization systems (Spring Security OAuth2/JWT via Keycloak - implemented)
 - Support for bulk operations and data import/export
 - Integration with external inventory systems
 - Advanced search and filtering capabilities

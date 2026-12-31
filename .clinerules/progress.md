@@ -68,8 +68,7 @@
 - **Configuration Testing**: Manual testing of configuration polling and refresh via application.yml `spring.cloud.config.import: optional:configserver:` and `CONFIG_SERVER_URI` env var; no automated unit tests for `/config/status` or `/config/refresh` endpoints
 
 ### Production Readiness
-- **Authentication**: Spring Security integration for API protection. NOTE: must be implemented BEFORE RBAC authorization.
-- **Authorization**: Role-based access control: Same as above
+- **Authentication & Authorization**: Spring Security OAuth2 Resource Server with JWT validation and RBAC; read operations public, write operations require ADMIN role
 - **API Versioning**: Support for multiple API versions: Not implemented
 
 ### Monitoring & Observability
@@ -116,8 +115,7 @@ The application is designed for growth and production deployment:
 ## Known Issues & Limitations
 
 ### Current Limitations
-- **No Authentication**: API is publicly accessible (intentional for MVP)
-- **No Caching**: All operations hit primary storage
+- **No Caching**: All operations hit primary storage (authentication/authorization already implemented - API secured with Spring Security OAuth2 Resource Server and Keycloak JWT validation)
 - **Basic Observability**: Limited to logging, ready for metrics integration
 
 ### Performance Considerations
@@ -152,26 +150,21 @@ The application is designed for growth and production deployment:
 
 The project is ready for production enhancement with the following priorities:
 
-1. **Security Implementation** (High Priority)
-   - Add Spring Security for authentication/authorization
-   - Implement API key or JWT-based authentication
-   - Add role-based access control
-
-2. **Database Integration** (High Priority)
+1. **Database Integration** (High Priority)
    - Add Spring Data JPA dependency
    - Create database-backed repository implementation
    - Implement database migration scripts
 
-3. **Monitoring & Observability** (Medium Priority)
+2. **Monitoring & Observability** (Medium Priority)
    - Add Spring Boot Actuator
    - Implement structured logging with correlation IDs
    - Add metrics collection and monitoring integration
 
-4. **Performance Optimization** (Medium Priority)
+3. **Performance Optimization** (Medium Priority)
    - Add caching layer (Redis)
    - Optimize search operations with indexing
 
-5. **Advanced Features** (Low Priority)
+4. **Advanced Features** (Low Priority)
    - Bulk import/export functionality
    - Advanced search capabilities (Elasticsearch)
    - API versioning support
